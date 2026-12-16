@@ -131,6 +131,15 @@ export default function FloorPlansPage() {
           <p className="mt-4 text-ink-soft">
             {u.plan} in {u.wing}: super built-up area {u.sba.toLocaleString("en-IN")} sq ft, carpet
             area {u.carpet.toLocaleString("en-IN")} sq ft. Indicative starting price {u.price}.
+            {u.plan === "Type J8" && (
+              <>
+                {" "}Watch the{" "}
+                <Link href="/sobha-one-world-hoskote-3d-walkthrough" className="text-gold underline decoration-gold/40">
+                  Sobha One World 3 BHK 3D walkthrough
+                </Link>{" "}
+                to see this plan room by room.
+              </>
+            )}
           </p>
           <div className="mt-8 grid items-start gap-8 md:grid-cols-[1.1fr_0.9fr]">
             <figure className="w-full overflow-hidden border border-stone bg-black">

@@ -42,6 +42,14 @@ export const INNER_PAGES = [
     navLabel: "Gallery",
   },
   {
+    href: "/sobha-one-world-hoskote-3d-walkthrough",
+    eyebrow: "3D Walkthrough",
+    linkTitle: "Sobha One World 3D Walkthrough & Sample Flat Video",
+    linkBlurb:
+      "A room-by-room 3D video tour of the 1,510 sq ft 3 BHK Luxe (Type J8), finished as the sample flat.",
+    navLabel: "3D Walkthrough",
+  },
+  {
     href: "/sobha-one-world-hoskote-location",
     eyebrow: "Location",
     linkTitle: "Location & Connectivity on Old Madras Road",

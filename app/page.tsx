@@ -249,7 +249,11 @@ export default function Home() {
                   <Link href="/sobha-one-world-hoskote-floor-plans" className={LINK}>
                     Sobha One World floor plans page
                   </Link>
-                  .
+                  , or watch the{" "}
+                  <Link href="/sobha-one-world-hoskote-3d-walkthrough" className={LINK}>
+                    Sobha One World Hoskote 3D walkthrough
+                  </Link>{" "}
+                  of the 3 BHK sample flat.
                 </p>
               </Reveal>
             </div>
