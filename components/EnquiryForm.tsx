@@ -4,12 +4,19 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Check, Loader2 } from "lucide-react";
 import { RESIDENCES } from "@/lib/content";
+import { leadPayload, submitLead } from "@/lib/lead";
 
 const PHONE_RE = /^[6-9]\d{9}$/;
 
 type State = "idle" | "sending" | "done";
 
-export default function EnquiryForm({ compact = false }: { compact?: boolean }) {
+export default function EnquiryForm({
+  compact = false,
+  formName = "Enquiry",
+}: {
+  compact?: boolean;
+  formName?: string;
+}) {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
 
@@ -31,11 +38,10 @@ export default function EnquiryForm({ compact = false }: { compact?: boolean }) 
     setError("");
     setState("sending");
     try {
-      await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(data)),
-      });
+      const fields = Object.fromEntries(
+        [...data.entries()].map(([k, v]) => [k, String(v)]),
+      );
+      await submitLead(leadPayload(fields, formName));
       setState("done");
       form.reset();
     } catch {
@@ -77,8 +83,8 @@ export default function EnquiryForm({ compact = false }: { compact?: boolean }) 
             animate={{ opacity: 1 }}
             noValidate
           >
-            <h2 className="text-[1.7rem] leading-tight">Register Your Interest</h2>
-            <p className="eyebrow mt-1.5 mb-6">Priority pre-launch pricing</p>
+            <p className="font-serif text-[1.7rem] leading-tight">Register Your Interest</p>
+            <p className="eyebrow mt-1.5 mb-6">Current price list &amp; floor plans</p>
 
             <input
               type="text"

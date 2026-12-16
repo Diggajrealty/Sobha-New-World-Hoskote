@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Forms</title></head>
+<body>
+  <!-- Netlify Forms definition. Netlify reads this at deploy; the site's forms POST here
+       (see lib/lead.ts). Keep the field list in step with leadPayload(). -->
+  <form name="enquiry" data-netlify="true" netlify-honeypot="company" hidden>
+    <input type="hidden" name="form-name" value="enquiry" />
+    <input name="company" />
+    <input type="hidden" name="name" />
+    <input type="hidden" name="phone" />
+    <input type="hidden" name="email" />
+    <input type="hidden" name="configuration" />
+    <input type="hidden" name="consent" />
+    <input type="hidden" name="form_name" />
+    <input type="hidden" name="page_url" />
+    <input type="hidden" name="page_title" />
+    <input type="hidden" name="referrer" />
+    <input type="hidden" name="landing_url" />
+    <input type="hidden" name="landing_referrer" />
+    <input type="hidden" name="submission_id" />
+    <input type="hidden" name="submitted_at" />
+    <input type="hidden" name="utm_source" />
+    <input type="hidden" name="utm_medium" />
+    <input type="hidden" name="utm_campaign" />
+    <input type="hidden" name="utm_term" />
+    <input type="hidden" name="utm_content" />
+    <input type="hidden" name="utm_id" />
+    <input type="hidden" name="gclid" />
+    <input type="hidden" name="gbraid" />
+    <input type="hidden" name="wbraid" />
+    <input type="hidden" name="gad_source" />
+    <input type="hidden" name="gclsrc" />
+    <input type="hidden" name="msclkid" />
+    <input type="hidden" name="fbclid" />
+    <input type="hidden" name="tblci" />
+  </form>
+</body>
+</html>

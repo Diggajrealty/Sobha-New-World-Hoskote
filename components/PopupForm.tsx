@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { X } from "lucide-react";
 import EnquiryForm from "./EnquiryForm";
 
-const DELAY_MS = 7000;
+const DELAY_MS = 8500;
 const STORAGE_KEY = "sow-popup-seen";
 
 /* Timed enquiry modal. Shows once per browser session after DELAY_MS —
@@ -79,9 +79,9 @@ export default function PopupForm() {
 
             <div className="border-t-2 border-gold bg-canvas">
               <p id="popup-heading" className="px-6 pt-8 text-center font-serif text-lg text-ink sm:px-9">
-                Pre-launch allocations are released in limited phases
+                Get the Sobha One World Hoskote price list
               </p>
-              <EnquiryForm compact />
+              <EnquiryForm compact formName="Popup" />
             </div>
           </motion.div>
         </motion.div>

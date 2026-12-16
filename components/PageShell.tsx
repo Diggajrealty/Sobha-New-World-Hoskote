@@ -70,19 +70,18 @@ export default function PageShell({
               <p className="mt-6 text-ink-soft">
                 Share your requirement and our team will send the current price list, unit-wise
                 availability, payment schedule and approved floor plans for Sobha One World
-                Hoskote — plus a site-visit slot at Sarakariguttahalli if you would like to walk
-                the land before booking.
+                Hoskote — plus a site-visit slot at the Old Madras Road site office if you would
+                like to see the show apartments before booking.
               </p>
               <p className="mt-4 text-ink-soft">
-                Pre-launch inventory in a township of this size moves in phases, and the price
-                applicable at the time of booking is the one that carries through the payment
-                plan. Buyers comparing 2 BHK and 3 BHK apartments in Hoskote usually want the
+                Sobha Limited releases wings in stages, and the price applicable at the time
+                of booking is the one that carries through the payment plan. Buyers comparing 2 BHK and 3 BHK apartments in Hoskote usually want the
                 per-square-foot comparison against Whitefield before deciding — ask for it and we
                 will include it.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <EnquiryForm compact />
+              <EnquiryForm compact formName={`Page: ${eyebrow}`} />
             </Reveal>
           </div>
         </section>

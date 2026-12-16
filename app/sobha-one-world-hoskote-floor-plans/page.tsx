@@ -1,56 +1,103 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import CtaBanner from "@/components/CtaBanner";
-import { RESIDENCES, SITE } from "@/lib/content";
+import { SITE, UNIT_MIX, UNIT_TYPES } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Sobha One World Hoskote Floor Plans | 1, 2, 3 & 4 BHK Layouts & Sizes",
+  title: "Sobha One World Hoskote Floor Plans | 1-4 BHK Sizes",
   description:
-    "Sobha One World Hoskote floor plans: 1 BHK 734 sq.ft to 4 BHK 2,650 sq.ft. Carpet vs saleable area, Vaastu orientation and room sizes.",
+    "Sobha One World Hoskote floor plans: 1, 2, 3 & 4 BHK from 734 to 2,415 sq ft, with carpet areas and room dimensions for all seven unit types.",
   keywords: [
-    "Sobha One World Hoskote floor plan",
-    "3 BHK floor plan Hoskote",
-    "2 BHK apartment Hoskote size",
-    "4 BHK apartment East Bangalore",
-    "carpet area vs saleable area",
-    "Vaastu compliant apartments Bangalore",
+    "Sobha One World Hoskote floor plans",
+    "Sobha One World floor plan",
+    "Sobha Hoskote floor plan",
+    "Sobha One World 3 BHK size",
+    "Sobha One World 2 BHK carpet area",
   ],
   alternates: { canonical: "/sobha-one-world-hoskote-floor-plans" },
   openGraph: {
-    title: "Sobha One World Hoskote Floor Plans | 1-4 BHK Layouts",
-    description:
-      "Unit-wise layouts, carpet vs saleable area and Vaastu orientation for every configuration at Sobha One World Hoskote.",
+    title: "Sobha One World Hoskote Floor Plans | 734–2,415 sq ft",
+    description: "All seven unit plans with super built-up area, carpet area and room sizes.",
     url: `${SITE.url}/sobha-one-world-hoskote-floor-plans`,
-    images: ["/img/living_room.jpg"],
+    images: ["/img/oneworld/sobha-one-world-hoskote-floor-plan-3-bhk-grande-1820-sqft.webp"],
   },
+};
+
+/* Room dimensions transcribed from the floor-plan document. */
+const ROOMS: Record<string, [string, string][]> = {
+  "Type M5": [
+    ["Living & dining", "16'9\" × 11'2\""],
+    ["Bedroom", "11'2\" × 11'2\""],
+    ["Kitchen", "9'3\" × 8'0\""],
+    ["Balcony", "3'9\" × 7'7\""],
+  ],
+  "Type L5": [
+    ["Living & dining", "15'7\" × 11'2\""],
+    ["Bedroom 1", "11'6\" × 10'10\""],
+    ["Bedroom 2", "11'6\" × 10'6\""],
+    ["Kitchen", "10'4\" × 7'10\""],
+  ],
+  "Type K3": [
+    ["Living & dining", "17'1\" × 11'6\""],
+    ["Bedroom 1", "11'8\" × 11'2\""],
+    ["Bedroom 2", "11'6\" × 11'2\""],
+    ["Kitchen + utility", "8'10\" × 7'5\" + 6'3\" × 5'3\""],
+  ],
+  "Type J8": [
+    ["Living & dining", "18'3\" × 11'6\""],
+    ["Bedrooms 1 & 2", "12'8\" × 11'2\" each"],
+    ["Bedroom 3", "11'2\" × 11'4\""],
+    ["Kitchen + utility", "7'10\" × 8'10\" + 7'10\" × 5'0\""],
+  ],
+  "Type F1": [
+    ["Living & dining", "23'7\" × 11'6\""],
+    ["Master bedroom", "13'1\" × 11'4\""],
+    ["Bedrooms 2 & 3", "11'2\" × 11'2\" each"],
+    ["Kitchen + utility", "8'2\" × 11'6\" + 7'9\" × 5'3\""],
+  ],
+  "Type C3": [
+    ["Living & dining", "23'7\" × 11'6\""],
+    ["Master bedroom", "12'10\" × 11'6\""],
+    ["Bedrooms 2–4", "11'5\"–12'8\" × 11'2\""],
+    ["Kitchen + utility", "9'4\" × 9'10\" + 9'4\" × 4'11\""],
+  ],
+  "Type A": [
+    ["Living & dining", "24'3\" × 12'2\""],
+    ["Master bedroom + walk-in", "11'6\" × 13'5\" + 5'3\" × 5'11\""],
+    ["Bedrooms 2–4", "11'2\"–12'10\" × 11'2\"–12'10\""],
+    ["Kitchen + utility", "11'6\" × 9'2\" + 9'7\" × 5'3\""],
+  ],
 };
 
 export default function FloorPlansPage() {
   return (
     <PageShell
-      eyebrow="Floor Plans & Layouts"
-      title="Sobha One World Hoskote Floor Plans — 1, 2, 3 & 4 BHK Apartment Layouts"
-      intro="Every configuration at Sobha One World Hoskote, from the 734 sq.ft 1 BHK to the 2,650 sq.ft 4 BHK Grande — with what the numbers mean once furniture, carpet area and Vaastu orientation enter the conversation."
-      image="/img/living_room.jpg"
-      imageAlt="Luxury living room layout in a Sobha One World Hoskote apartment"
+      eyebrow="Floor Plans"
+      title="Sobha One World Hoskote Floor Plans — 1, 2, 3 & 4 BHK"
+      intro="Seven unit types from 734 to 2,415 sq ft super built-up, with carpet areas, plan types and room dimensions taken from the floor-plan set for One Residences."
+      image="/img/oneworld/sobha-one-world-hoskote-living-dining.webp"
+      imageAlt="Living and dining room at Sobha One World Hoskote (artist's impression)"
       crumbs={[{ name: "Floor Plans", href: "/sobha-one-world-hoskote-floor-plans" }]}
       currentHref="/sobha-one-world-hoskote-floor-plans"
     >
-      <h2>Sobha One World Hoskote Floor Plan Sizes at a Glance</h2>
+      <h2>Sobha One World Hoskote Unit Types at a Glance</h2>
       <p className="mt-5 text-ink-soft">
-        Sobha One World Hoskote offers four apartment configurations across towers of G+45 to G+53
-        floors. Every layout is Vaastu-compliant, cross-ventilated and planned so that circulation
-        space serves the rooms rather than eating into them — a distinction that matters far more
-        than the headline square footage when you actually move furniture in.
+        One Residences at Sobha One World has 3,484 homes in seven plans. Every Sobha One World
+        floor plan shares the same design rules: a column-free living and dining room that opens
+        onto a balcony, an open kitchen with floor-to-ceiling tiling, outdoor AC units hidden in
+        shafts, and provision for wardrobes, study desks and TV points in every bedroom. The
+        bigger plans add a grand foyer, a separate utility area, guest bedrooms placed by the
+        entrance and, in the 4 BHK Grande, a powder room and a walk-in closet.
       </p>
 
-      <div className="my-9 overflow-x-auto">
+      <div className="my-10 overflow-x-auto">
         <table className="w-full min-w-[640px] border-collapse text-left">
+          <caption className="eyebrow mb-5 text-left">Sobha One World floor plan sizes</caption>
           <thead>
             <tr className="border-y border-stone">
-              {["Configuration", "Saleable Area", "Indicative Carpet", "Balconies", "Price"].map((h) => (
+              {["Unit type", "Plan", "Super built-up", "Carpet area", "Example wing"].map((h) => (
                 <th key={h} className="py-4 pr-6 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
                   {h}
                 </th>
@@ -58,115 +105,83 @@ export default function FloorPlansPage() {
             </tr>
           </thead>
           <tbody>
-            {[
-              ["1 BHK Residence", "~734 sq.ft.", "~470 sq.ft.", "1 deep balcony", "₹1.09 Cr*"],
-              ["2 BHK Residence", "~1,150 sq.ft.", "~740 sq.ft.", "2 + utility", "On request"],
-              ["3 BHK Luxe", "~1,600 sq.ft.", "~1,030 sq.ft.", "Full-width deck", "On request"],
-              ["4 BHK Grande", "~2,650 sq.ft.", "~1,700 sq.ft.", "270° corner decks", "On request"],
-            ].map((row) => (
-              <tr key={row[0]} className="border-b border-stone">
-                <td className="py-5 pr-6 font-serif text-lg">{row[0]}</td>
-                <td className="py-5 pr-6 text-sm text-ink-soft">{row[1]}</td>
-                <td className="py-5 pr-6 text-sm text-ink-soft">{row[2]}</td>
-                <td className="py-5 pr-6 text-sm text-ink-soft">{row[3]}</td>
-                <td className="py-5 pr-6 font-serif text-gold">{row[4]}</td>
+            {UNIT_TYPES.map((u) => (
+              <tr key={u.plan} className="border-b border-stone">
+                <td className="py-4 pr-6 font-serif text-lg">{u.name}</td>
+                <td className="py-4 pr-6 text-sm text-ink-soft">{u.plan}</td>
+                <td className="py-4 pr-6 text-sm text-ink-soft">{u.sba.toLocaleString("en-IN")} sq ft</td>
+                <td className="py-4 pr-6 text-sm text-ink-soft">{u.carpet.toLocaleString("en-IN")} sq ft</td>
+                <td className="py-4 pr-6 text-sm text-ink-soft">{u.wing}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="text-[11.5px] text-ink-soft">
-        Carpet areas above are indicative estimates at roughly 64–65% of saleable area, the typical
-        efficiency band for high-rise towers in Bangalore. The RERA carpet area declared at
-        registration is the binding figure.
+      <p className="text-ink-soft">
+        The 3 BHK Grande comes in several plans from 1,735 to 1,838 sq ft; the 1,820 sq ft Type
+        F1 is shown below. The project mix leans heavily to three-bedroom homes:{" "}
+        {UNIT_MIX.map((m) => `${m.homes.toLocaleString("en-IN")} × ${m.bhk}`).join(", ")}.
       </p>
 
-      <h2 className="mt-14">Carpet Area vs Saleable Area — Read the Floor Plan Correctly</h2>
-      <p className="mt-5 text-ink-soft">
-        This single distinction causes more buyer regret in Bangalore than any other. Saleable area
-        (also called super built-up) includes your apartment plus a proportionate share of lobbies,
-        staircases, lift cores and amenity space. Carpet area, defined under RERA, is the usable
-        floor inside your walls. A 3 BHK apartment in Hoskote advertised at 1,600 sq.ft saleable
-        will live like roughly 1,030 sq.ft.
-      </p>
-      <p className="mt-4 text-ink-soft">
-        The practical test when you review any floor plan: ignore the total, and check the
-        individual room dimensions instead. A master bedroom needs 12&apos; × 12&apos; to take a
-        king bed with walking space on both sides. A living room narrower than 11&apos; forces a
-        single seating wall. A kitchen under 8&apos; wide cannot hold a parallel counter. Ask for
-        dimensioned plans, not just coloured renders — we send both.
-      </p>
-
-      <h2 className="mt-14">Configuration-Wise Layout Notes</h2>
-      <div className="mt-8 grid gap-8">
-        {RESIDENCES.map((r) => (
-          <article key={r.id} className="grid gap-6 border border-stone bg-canvas p-6 sm:grid-cols-[200px_1fr] sm:p-8">
-            <div className="relative aspect-4/3 w-full">
-              <Image src={r.image} alt={`${r.name} layout at Sobha One World Hoskote`} fill sizes="200px" className="object-cover" />
+      {UNIT_TYPES.map((u, i) => (
+        <section key={u.plan} className="mt-16">
+          <h2>
+            {u.name} Floor Plan — {u.sba.toLocaleString("en-IN")} sq ft
+          </h2>
+          <p className="mt-4 text-ink-soft">
+            {u.plan} in {u.wing}: super built-up area {u.sba.toLocaleString("en-IN")} sq ft, carpet
+            area {u.carpet.toLocaleString("en-IN")} sq ft. Indicative starting price {u.price}.
+          </p>
+          <div className="mt-8 grid items-start gap-8 md:grid-cols-[1.1fr_0.9fr]">
+            <figure className="relative aspect-[1100/1519] w-full overflow-hidden border border-stone bg-black">
+              <Image
+                src={u.image}
+                alt={`Sobha One World Hoskote ${u.name} floor plan, ${u.sba} sq ft (${u.plan})`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-contain"
+                loading={i < 2 ? "eager" : "lazy"}
+              />
+            </figure>
+            <dl className="border-t border-stone">
+              {ROOMS[u.plan].map(([room, size]) => (
+                <div key={room} className="flex items-baseline justify-between gap-4 border-b border-stone py-3.5">
+                  <dt className="text-[14px] font-medium">{room}</dt>
+                  <dd className="text-right text-sm text-ink-soft">{size}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          {i === 2 && (
+            <div className="mt-12">
+              <CtaBanner action="brochure" heading="Get the full Sobha One World floor plan set" sub="Every plan type, wing-wise, with the current price for each." />
             </div>
-            <div>
-              <h3 className="text-2xl">{r.name} Floor Plan — {r.area}</h3>
-              <p className="mt-3 text-sm text-ink-soft">{r.blurb}</p>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {r.highlights.map((h) => (
-                  <li key={h} className="text-sm text-ink-soft">
-                    <span className="mr-2 text-gold">—</span>
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
-      </div>
+          )}
+        </section>
+      ))}
 
-      <CtaBanner action="brochure" heading="Request dimensioned floor plans" sub="Room-by-room measurements and the unit-numbering sheet for east and north-facing stacks." />
-
-      <h2 className="mt-14">Vaastu Compliance and Apartment Orientation</h2>
+      <h2 className="mt-16">Reading the Sobha Hoskote Floor Plans</h2>
       <p className="mt-5 text-ink-soft">
-        Every apartment at Sobha One World Hoskote is planned to Vaastu principles: the main
-        entrance in the north or east where the tower orientation permits, the kitchen in the
-        south-east, master bedroom in the south-west, and the pooja niche in the north-east. For
-        buyers who weight Vaastu heavily, ask for the unit-numbering sheet — within any tower, only
-        a subset of stacks give a true north or east entry, and those stacks sell first at
-        pre-launch.
-      </p>
-      <p className="mt-4 text-ink-soft">
-        Orientation matters practically as well as ritually in Bangalore. East-facing living rooms
-        get soft morning light and stay comfortable through the afternoon; west-facing units take
-        the harsh afternoon sun and run measurably warmer from March to May. North-facing homes get
-        the most even daylight year-round. On the upper floors of a G+53 tower, the trade-off flips
-        toward view: the lake and Nandi-side vistas sit on specific faces, and those command a
-        floor-rise premium.
-      </p>
-
-      <CtaBanner variant="dark" action="whatsapp" heading="Not sure which layout fits your family?" sub="Send us your requirement on WhatsApp and we will shortlist two or three units." />
-
-      <h2 className="mt-14">Which Configuration Should You Buy?</h2>
-      <p className="mt-5 text-ink-soft">
-        For a first purchase or a pure rental play, the 1 BHK and 2 BHK apartments in Hoskote carry
-        the lowest ticket and the deepest tenant pool — IT professionals commuting to Whitefield
-        and ITPL, and manufacturing staff in the Hoskote KIADB belt. For an end-use family home,
-        the 3 BHK Luxe is the sweet spot: enough room for a study or a live-in parent, without the
-        maintenance and furnishing cost of the 4 BHK. The 4 BHK Grande is a lifestyle purchase —
-        buy it for the corner views and the volume, not for yield.
-      </p>
-      <p className="mt-4 text-ink-soft">
-        Compare the numbers against the{" "}
+        Sobha Limited quotes super built-up area (SBA). Carpet area is the usable floor inside
+        your walls and is the figure registered with RERA; across Sobha One World it works out to
+        roughly 59–61% of SBA. Compare carpet areas when you set Sobha Hoskote against other
+        projects. For prices by plan, see the{" "}
         <Link href="/sobha-one-world-hoskote-price" className="text-gold underline decoration-gold/40">
-          full price list and cost sheet
+          Sobha One World Hoskote price list
         </Link>
-        , then check what your maintenance will fund on the{" "}
-        <Link href="/sobha-one-world-hoskote-amenities" className="text-gold underline decoration-gold/40">
-          amenities page
+        ; for where each wing sits, see the{" "}
+        <Link href="/sobha-one-world-hoskote-master-plan" className="text-gold underline decoration-gold/40">
+          master plan
         </Link>
         .
       </p>
 
+      <CtaBanner variant="dark" action="visit" heading="See the plans at the site" sub="Walk the sample flat and the master plan model on Old Madras Road." />
+
       <p className="mt-10 text-[11.5px] text-ink-soft">
-        *Floor plans, areas and dimensions on this page are indicative and for representation only.
-        Actual layouts, carpet areas and specifications are as per the sanctioned plans and the
-        RERA declaration, which is under process for Phase 1.
+        *Plans, dimensions and areas are as per the floor-plan document and are indicative; they
+        may vary slightly by wing and floor. Prices are indicative and exclude taxes and other
+        charges. This is not the official website of Sobha Limited.
       </p>
     </PageShell>
   );

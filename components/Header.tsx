@@ -38,7 +38,7 @@ export default function Header() {
       }`}
     >
       <div className="bg-forest text-[10.5px] tracking-[0.2em] uppercase text-[#EADFC8] text-center py-2.5 px-4">
-        Pre-Launch Now Open <span className="mx-2 opacity-40">·</span>
+        Now Selling · RERA Registered <span className="mx-2 opacity-40">·</span>
         <b className="text-gold font-semibold">1, 2, 3 &amp; 4 BHK from {SITE.priceFrom}</b>
         <span className="mx-2 opacity-40 hidden sm:inline">·</span>
         <span className="hidden sm:inline">Hoskote, East Bangalore</span>

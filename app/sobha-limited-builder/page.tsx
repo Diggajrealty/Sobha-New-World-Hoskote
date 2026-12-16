@@ -5,11 +5,14 @@ import CtaBanner from "@/components/CtaBanner";
 import { SITE } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Sobha Limited Builder Review | Track Record, Quality & Projects in Bangalore",
+  title: "Sobha Limited: Builder of Sobha One World Hoskote",
   description:
-    "Sobha Limited builder review: backward-integrated construction, 130+ million sq ft delivered, and what it means for pre-launch buyers.",
+    "Sobha Limited, builder of Sobha One World Hoskote: backward integration, delivery record, new and upcoming projects, and what buyers should verify.",
   keywords: [
     "Sobha Limited builder review",
+    "Sobha new projects",
+    "Sobha upcoming projects",
+    "Sobha new projects Hoskote",
     "Sobha Limited Bangalore projects",
     "is Sobha a good builder",
     "Sobha construction quality",
@@ -20,9 +23,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sobha Limited Builder Review | Track Record & Construction Quality",
     description:
-      "Why backward-integrated construction makes Sobha Limited different, and what a pre-launch buyer should verify anyway.",
+      "Why backward-integrated construction makes Sobha Limited different, and what a buyer at Sobha One World Hoskote should still verify.",
     url: `${SITE.url}/sobha-limited-builder`,
-    images: ["/img/facade.jpg"],
+    images: ["/img/oneworld/sobha-one-world-hoskote-towers-night-view.webp"],
   },
 };
 
@@ -46,14 +49,14 @@ export default function BuilderPage() {
       />
     <PageShell
       eyebrow="The Builder"
-      title="Sobha Limited Builder Review — Track Record, Quality and What It Means for Buyers"
-      intro="Sobha Limited is one of very few Indian developers that manufactures rather than subcontracts. Here is what backward integration actually changes about the apartment you take handover of — and what a pre-launch buyer should still verify."
-      image="/img/facade.jpg"
-      imageAlt="Architectural facade detail showing construction quality on a Sobha residential tower"
+      title="Sobha Limited — the Builder Behind Sobha One World Hoskote"
+      intro="Sobha Limited is one of very few Indian developers that manufactures rather than subcontracts. Here is what backward integration changes about the apartment you take handover of, how Sobha One World fits Sobha's pipeline, and what a buyer should still verify."
+      image="/img/oneworld/sobha-one-world-hoskote-towers-night-view.webp"
+      imageAlt="Sobha One World Hoskote towers at night (artist's impression)"
       crumbs={[{ name: "Sobha Limited", href: "/sobha-limited-builder" }]}
       currentHref="/sobha-limited-builder"
     >
-      <h2>Who Is Sobha Limited?</h2>
+      <h2>Who Is Sobha Limited, Builder of Sobha One World Hoskote?</h2>
       <p className="mt-5 text-ink-soft">
         Founded in 1995 and headquartered in Bangalore, Sobha Limited is a listed real estate
         developer with residential and contractual operations across roughly 27 Indian cities. Per
@@ -73,7 +76,7 @@ export default function BuilderPage() {
         building tells you the truth.
       </p>
 
-      <h2 className="mt-14">Backward Integration — the Actual Differentiator</h2>
+      <h2 className="mt-14">Sobha Backward Integration — the Actual Differentiator</h2>
       <p className="mt-5 text-ink-soft">
         Most developers are assemblers. They buy land, obtain approvals, and appoint contractors:
         one for structure, another for glazing, a third for interiors, a fourth for landscaping.
@@ -90,22 +93,23 @@ export default function BuilderPage() {
         floor levels that stay true across a 1,600 sq.ft slab, tiles that have not lipped.
       </p>
 
-      <h2 className="mt-14">Construction Quality Standards</h2>
+      <h2 className="mt-14">Sobha Construction Quality Standards</h2>
       <p className="mt-5 text-ink-soft">
         The practices Sobha is known for include mock-up apartments built and rejected before mass
         production begins, in-house water-ingress testing of façade systems, slab-level tolerances
         measured in millimetres rather than centimetres, and a handover checklist running to
-        hundreds of line items per apartment. For a high-rise of G+45 to G+53 — where wind loading,
+        hundreds of line items per apartment; at Sobha One World Hoskote that is 1,456 quality checks
+        per home. For wings of 45–46 typical floors over a parking podium — where wind loading,
         façade performance and vertical transportation all become non-trivial engineering problems —
         this discipline matters considerably more than it would in a four-storey building.
       </p>
 
       <CtaBanner action="visit" heading="Visit a completed Sobha project" sub="The best due diligence is a delivered building. We will arrange access to one nearby." />
 
-      <h2 className="mt-14">Delivery Track Record and Why It Matters at Pre-Launch</h2>
+      <h2 className="mt-14">Sobha Delivery Track Record and Why It Matters</h2>
       <p className="mt-5 text-ink-soft">
-        In a pre-launch purchase you are not buying an apartment. You are buying a promise to build
-        one, secured by the developer&apos;s balance sheet and reputation. Every other variable —
+        In an under-construction purchase you are not buying an apartment. You are buying a promise
+        to build one, secured by the developer&apos;s balance sheet and reputation. Every other variable —
         price, floor plan, amenities — is downstream of whether the builder delivers at all, and
         delivers on time.
       </p>
@@ -118,17 +122,37 @@ export default function BuilderPage() {
         stalled.
       </p>
 
-      <CtaBanner variant="dark" action="brochure" heading="Request the approvals and document set" sub="Sanctioned plan, title documents and RERA status as it stands today." />
+      <h2 className="mt-14">Sobha One World and Sobha New Projects in Bangalore</h2>
+      <p className="mt-5 text-ink-soft">
+        Sobha One World Hoskote is the largest of the Sobha new projects in Bangalore: 3,484 homes
+        on 48 acres with a total sale potential of about ₹7,500 Cr. It launched in June 2026 and
+        sold about 40% of the first release at launch; by October 2026 more than ₹2,500 Cr of homes
+        had been booked, and further wings had been released, taking the open inventory to almost
+        two-thirds of the project. Together with SOBHA Sacred Grove, it drove the bulk of Sobha
+        Limited&apos;s Bengaluru sales that quarter.
+      </p>
+      <p className="mt-4 text-ink-soft">
+        Buyers looking at Sobha upcoming projects in East Bangalore should note that the land
+        around One Residences is marked for future development on the master plan. Any later
+        phases would be launched and RERA-registered separately; today, the registered project is
+        the 48-acre, 14-wing One Residences. See the{" "}
+        <Link href="/sobha-one-world-hoskote-rera-launch-date" className="text-gold underline decoration-gold/40">
+          RERA numbers and possession dates
+        </Link>{" "}
+        for each phase.
+      </p>
 
-      <h2 className="mt-14">What You Should Still Verify</h2>
+      <CtaBanner variant="dark" action="brochure" heading="Request the approvals and document set" sub="Sanctioned plan, RERA certificates and the agreement draft for your wing." />
+
+      <h2 className="mt-14">What to Verify Before Booking at Sobha One World Hoskote</h2>
       <p className="mt-5 text-ink-soft">
         A strong builder reputation reduces risk; it does not remove the need for diligence. Before
-        you sign anything at Sobha One World Hoskote:
+        you sign anything at Sobha One World Hoskote, even though the project is RERA-registered:
       </p>
       <ol className="my-8 space-y-4">
         {[
-          "The RERA registration number for Phase 1 — currently under process with the Karnataka Real Estate Regulatory Authority. Verify it directly on the K-RERA portal, not from any brochure or website including this one.",
-          "The sanctioned plan and approved layout, and that the tower and unit you are booking appear on it.",
+          "The RERA number for the phase you are booking in (PRM/KA/RERA/1250/304/PR/080526/008634 to 008639). Verify it directly on rera.karnataka.gov.in, not from any brochure or website including this one.",
+          "The sanctioned plan and approved layout (plan approval STRRPA/TP/CC/652/2025-26/318), and that the wing and unit you are booking appear on it.",
           "Title documents and the encumbrance certificate for the land parcel.",
           "The agreement's carpet area declaration, which is the binding area figure under RERA — not the saleable area quoted in marketing material.",
           "The construction-linked payment schedule annexed to the agreement, and the penalty clauses that apply on delayed possession.",

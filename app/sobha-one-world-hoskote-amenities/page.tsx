@@ -3,27 +3,26 @@ import Link from "next/link";
 import Image from "next/image";
 import PageShell from "@/components/PageShell";
 import CtaBanner from "@/components/CtaBanner";
-import { AMENITIES, BENTO, SITE } from "@/lib/content";
+import { BENTO, SITE, ZONES } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Sobha One World Hoskote Amenities | 50+ Facilities & Grand Clubhouse",
+  title: "Sobha One World Hoskote Amenities | One Club & Stadium",
   description:
-    "Sobha One World Hoskote amenities: Grand Clubhouse, pool, gym, spa, tennis, kids' zones and 70% open green across 300 acres.",
+    "Sobha One World Hoskote amenities: 1,20,000 sq ft One Club, 90 m cricket ground, running tracks, pools, six landscape zones and 80% open space.",
   keywords: [
     "Sobha One World Hoskote amenities",
-    "clubhouse apartments Hoskote",
-    "swimming pool apartments East Bangalore",
-    "gated community amenities Bangalore",
+    "Sobha One World clubhouse",
+    "One Club Sobha One World",
+    "Sobha Hoskote amenities",
     "township amenities Hoskote",
-    "kids play area apartments Bangalore",
   ],
   alternates: { canonical: "/sobha-one-world-hoskote-amenities" },
   openGraph: {
-    title: "Sobha One World Hoskote Amenities | 50+ Facilities",
+    title: "Sobha One World Hoskote Amenities | One Club & World Stadium",
     description:
-      "Grand Clubhouse, sports precinct, wellness suite, themed gardens and township infrastructure across a 300-acre masterplan.",
+      "A 1,20,000 sq ft clubhouse, a 90 m cricket ground and six themed landscape zones on 48 acres.",
     url: `${SITE.url}/sobha-one-world-hoskote-amenities`,
-    images: ["/img/pool.jpg"],
+    images: ["/img/oneworld/sobha-one-world-hoskote-world-stadium-cricket-ground.webp"],
   },
 };
 
@@ -31,33 +30,33 @@ export default function AmenitiesPage() {
   return (
     <PageShell
       eyebrow="Amenities & Lifestyle"
-      title="Sobha One World Hoskote Amenities — 50+ Facilities Across 300 Acres"
-      intro="The Grand Clubhouse, the sports precinct, the wellness suite and the township infrastructure that keeps a 300-acre community running — and what each one costs you in monthly maintenance."
-      image="/img/pool.jpg"
-      imageAlt="Temperature-controlled swimming pool at the Sobha One World Hoskote clubhouse"
+      title="Sobha One World Hoskote Amenities — One Club, World Stadium & Six Zones"
+      intro="A three-tiered 1,20,000 sq ft clubhouse, a sunken stadium with a 90 m cricket ground, 65,000 sq ft of retail and more than 30 landscape features across 48 acres with 80% open space."
+      image="/img/oneworld/sobha-one-world-hoskote-world-stadium-cricket-ground.webp"
+      imageAlt="World Stadium with the cricket ground at Sobha One World Hoskote (artist's impression)"
       crumbs={[{ name: "Amenities", href: "/sobha-one-world-hoskote-amenities" }]}
       currentHref="/sobha-one-world-hoskote-amenities"
     >
-      <h2>The Sobha One World Hoskote Grand Clubhouse</h2>
+      <h2>How Sobha One World Hoskote Amenities Are Planned</h2>
       <p className="mt-5 text-ink-soft">
-        Amenities are where large townships separate themselves from standalone gated communities,
-        and the arithmetic is simple: a two-acre project spreads clubhouse cost across a few hundred
-        families, so it builds a gym and a pool. A 300-acre township spreads it across thousands, so
-        it can build a multi-level clubhouse with facilities that would be uneconomic anywhere else.
+        Sobha Limited planned the Sobha One World Hoskote amenities as a walk through six zones,
+        each with its own mood and character, joined by unified paving, lighting and wayfinding.
+        Three are landscape zones inspired by gardens around the world (Temperate Enclave,
+        Mediterranean Serenity and Tropical Zen). The other three are the World Stadium, the
+        Continental Grounds and the One Club. The design brief is that every 100 metres brings
+        something new to step into.
       </p>
       <p className="mt-4 text-ink-soft">
-        At Sobha One World Hoskote the clubhouse anchors the amenity programme. Inside it sit a
-        temperature-controlled lap pool with a separate toddlers&apos; pool and sun deck, a
-        gymnasium with distinct cardio and free-weight zones, a yoga and meditation pavilion, spa
-        treatment rooms with steam and sauna, a residents&apos; lounge, a co-working business centre
-        with bookable meeting rooms, a private theatre and a banquet hall sized for family
-        functions. For most residents this replaces three separate memberships.
+        Scale makes this possible. With 3,484 homes on 48 acres and 80% of the land left open,
+        Sobha One World can carry a cricket ground, three running and cycling loops and a
+        clubhouse the size of a small mall, and still spread the running cost across thousands
+        of households.
       </p>
 
       <div className="my-10 grid auto-rows-[180px] grid-cols-2 gap-4 md:auto-rows-[210px] md:grid-cols-4">
         {BENTO.slice(0, 5).map((t, i) => (
           <figure key={t.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
-            <Image src={t.src} alt={`${t.title} at Sobha One World Hoskote`} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover" />
+            <Image src={t.src} alt={`${t.title} at Sobha One World Hoskote (artist's impression)`} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(36,29,22,0.75),transparent_58%)]" />
             <figcaption className="absolute inset-x-5 bottom-4 font-serif text-lg text-white">
               <small className="mb-1 block font-sans text-[9.5px] tracking-[0.2em] uppercase text-gold-light">{t.kicker}</small>
@@ -67,95 +66,77 @@ export default function AmenitiesPage() {
         ))}
       </div>
 
-      <CtaBanner action="visit" heading="Walk the masterplan in person" sub="Book a guided site visit at Sarakariguttahalli and see the amenity zones on the ground." />
-
-      <h2 className="mt-14">Sports and Recreation Facilities</h2>
+      <h2 className="mt-14">One Club: the Sobha One World Clubhouse</h2>
       <p className="mt-5 text-ink-soft">
-        The sports precinct covers floodlit tennis and basketball courts, indoor badminton and
-        squash, cricket practice nets, a skating rink, and a games room with table tennis and
-        billiards. Floodlighting matters more than it sounds: in a city where most residents get
-        home after 7 pm, an unlit court is an amenity you pay for and never use.
-      </p>
-      <p className="mt-4 text-ink-soft">
-        Outdoors, the landscape is designed as programmed zones rather than leftover green. A
-        reflexology walkway, an amphitheatre for community evenings, senior citizens&apos; seating
-        courts, a butterfly and herb garden, shaded jogging and cycling loops, and pet-friendly runs
-        each serve a specific resident group. Children get dedicated play zones finished in
-        international-standard anti-fall surfacing, age-separated so toddlers are not sharing
-        equipment with ten-year-olds.
+        One Club is a three-tiered leisure building of about 1,20,000 sq ft, set around a central
+        green plaza. Sobha Limited has planned it to bring work, recreation, wellness,
+        celebration, dining and learning under one roof, so it doubles as the community&apos;s
+        co-working space, fitness centre and party venue. It has its own drop-off off the main
+        entry boulevard.
       </p>
 
-      <h2 className="mt-14">Complete Amenities List</h2>
+      <h2 className="mt-14">World Stadium and the Sports Grounds</h2>
       <p className="mt-5 text-ink-soft">
-        The full inventory across the Sobha One World Hoskote masterplan, spanning recreation,
-        wellness, sports, family facilities and township infrastructure:
+        At the centre of the master plan, ringed by the 14 wings, is the World Stadium: a sunken
+        sports hub on the podium with a 90 m-diameter cricket ground that doubles as a football
+        field, and a 350 m running track around it. A 750 m jogging and cycling track and a
+        1,070 m trail run through the wider landscape. The Continental Grounds add three
+        pickleball courts, two tennis courts, a multi-sport court, a play lawn, a fitness lawn
+        and a pet park.
       </p>
-      <ul className="my-8 grid gap-px border border-stone bg-stone sm:grid-cols-2">
-        {AMENITIES.map((a) => (
-          <li key={a} className="bg-canvas px-5 py-4 text-[13.5px] text-ink-soft">
-            <span className="mr-2.5 text-gold">—</span>
-            {a}
-          </li>
+
+      <CtaBanner action="visit" heading="See the Sobha One World master plan model" sub="Book a site visit on Old Madras Road and walk through the amenity zones." />
+
+      <h2 className="mt-14">Sobha Hoskote Amenities, Zone by Zone</h2>
+      <div className="my-8 grid gap-px border border-stone bg-stone sm:grid-cols-2">
+        {ZONES.map((z) => (
+          <div key={z.name} className="bg-canvas p-7">
+            <h3 className="mb-2 text-xl">{z.name}</h3>
+            <p className="mb-4 text-sm text-ink-soft">{z.blurb}</p>
+            <ul className="space-y-1.5">
+              {z.items.map((a) => (
+                <li key={a} className="text-[13.5px] text-ink-soft">
+                  <span className="mr-2.5 text-gold">—</span>
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
 
-      <h2 className="mt-14">70% Open Green Space — What It Actually Buys You</h2>
+      <h2 className="mt-14">One Emporium Retail at Sobha One World</h2>
       <p className="mt-5 text-ink-soft">
-        The most valuable amenity in a Bangalore township is the one nobody lists: distance between
-        towers. Dedicating more than 70% of a 300-acre site to open space means the buildings sit
-        far enough apart that your balcony does not look into a neighbour&apos;s living room, air
-        moves between the blocks, and the ground plane stays walkable instead of becoming a car
-        park. In dense projects on small plots, that is structurally impossible regardless of how
-        long the amenity list runs.
-      </p>
-      <p className="mt-4 text-ink-soft">
-        The green cover also does measurable work on temperature. Mature landscaping, forested
-        buffers and rain-fed water bodies keep the microclimate several degrees below the
-        surrounding built-up area through Bangalore&apos;s April peak — which shows up directly in
-        your air-conditioning bill.
-      </p>
-
-      <h2 className="mt-14">Township Infrastructure and Sustainability</h2>
-      <p className="mt-5 text-ink-soft">
-        Behind the visible amenities sits the infrastructure that determines whether a township
-        still functions well in year ten: rainwater harvesting, an on-site sewage treatment plant
-        with treated-water reuse for landscaping, organic waste conversion, solar-assisted
-        common-area lighting, EV-ready parking bays, and an underground utility corridor that keeps
-        overhead cabling off the streets. Security runs on a manned perimeter, CCTV coverage of
-        common areas and tower lobbies, video door phones in every apartment, and boom-barrier
-        access control at the gates.
-      </p>
-      <p className="mt-4 text-ink-soft">
-        Convenience retail, a créche and day-care, and an ATM sit within the township, so most
-        weekday errands never require leaving the gates. For a location like Hoskote — where the
-        surrounding retail ecosystem is still maturing relative to{" "}
+        One Emporium is a 65,000 sq ft low-rise retail block facing the entry boulevard, planned
+        for food and beverage outlets, lifestyle stores and daily needs, with its own entrance and
+        parking so shoppers from outside do not drive through the residential campus. Together
+        with Orion Uptown Mall, 2 km away on Old Madras Road, it covers most errands without a
+        trip into Whitefield. See the{" "}
         <Link href="/sobha-one-world-hoskote-location" className="text-gold underline decoration-gold/40">
-          Whitefield
+          location page
         </Link>{" "}
-        — internal convenience infrastructure is not a luxury, it is the thing that makes the
-        address livable from day one.
+        for nearby schools and hospitals.
       </p>
 
-      <CtaBanner variant="dark" action="brochure" heading="Get the amenity plan and maintenance projection" sub="Phase-wise facility list plus the projected per-square-foot maintenance rate." />
-
-      <h2 className="mt-14">What Amenities Cost in Monthly Maintenance</h2>
+      <h2 className="mt-14">Open Space and Township Services</h2>
       <p className="mt-5 text-ink-soft">
-        Every amenity carries a running cost, recovered through monthly maintenance charged per
-        square foot of saleable area. A township with a large amenity programme will always sit at
-        the higher end of the local range — but the per-family cost of a shared clubhouse falls as
-        the resident count rises, which is precisely why large townships deliver more facility per
-        rupee of maintenance than small projects do. Ask for the projected maintenance rate along
-        with the{" "}
-        <Link href="/sobha-one-world-hoskote-price" className="text-gold underline decoration-gold/40">
-          cost sheet
-        </Link>{" "}
-        and factor it into your monthly outflow alongside the EMI.
+        Eighty percent of the Sobha One World campus is open space. The wings face a central
+        yard, so most homes look onto landscape rather than into another tower. Paths are laid
+        out pedestrian-first, school-bus bays sit at the tower drop-offs, and the services
+        include a sewage treatment plant below the landscape, an organic waste converter and a DG
+        power house. See how it all fits together on the{" "}
+        <Link href="/sobha-one-world-hoskote-master-plan" className="text-gold underline decoration-gold/40">
+          Sobha One World Hoskote master plan
+        </Link>
+        .
       </p>
+
+      <CtaBanner variant="dark" action="brochure" heading="Get the amenity list and maintenance estimate" sub="The full zone-wise amenity plan, plus the projected maintenance rate." />
 
       <p className="mt-10 text-[11.5px] text-ink-soft">
-        *Amenities listed are as proposed across the phased masterplan and are indicative. Facility
-        availability, phasing and specifications are subject to change by the developer and to the
-        sanctioned plans. Images are representative.
+        *Amenities are as per the proposed master plan and may be delivered in phases; they are
+        subject to change and to sanctioned plans. Images are artist&apos;s impressions. This is not
+        the official website of Sobha Limited.
       </p>
     </PageShell>
   );

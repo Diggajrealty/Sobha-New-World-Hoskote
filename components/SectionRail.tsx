@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react";
 
 const SECTIONS = [
-  { id: "enquire", label: "Overview" },
-  { id: "vision", label: "The Vision" },
-  { id: "residences", label: "Residences" },
-  { id: "lifestyle", label: "Lifestyle" },
+  { id: "enquire", label: "Home" },
+  { id: "overview", label: "Overview" },
+  { id: "price", label: "Price" },
+  { id: "residences", label: "Floor Plans" },
+  { id: "master-plan", label: "Master Plan" },
+  { id: "amenities", label: "Amenities" },
   { id: "location", label: "Location" },
   { id: "gallery", label: "Gallery" },
-  { id: "blog", label: "Journal" },
+  { id: "rera", label: "RERA" },
+  { id: "faqs", label: "FAQs" },
 ];
 
 /* Fixed dot rail that tracks the section in view. Desktop only, decorative nav. */

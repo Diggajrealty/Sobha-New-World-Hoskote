@@ -58,13 +58,13 @@ export default function Residences() {
             <div className="my-6 flex flex-wrap items-baseline gap-x-10 gap-y-2 border-y border-stone py-5">
               <div>
                 <span className="block text-[10px] uppercase tracking-[0.2em] text-ink-soft">
-                  Carpet + Balcony
+                  Super built-up
                 </span>
                 <span className="font-serif text-2xl">{unit.area}</span>
               </div>
               <div>
                 <span className="block text-[10px] uppercase tracking-[0.2em] text-ink-soft">
-                  Pre-launch price
+                  Starting price
                 </span>
                 <span className="font-serif text-2xl text-gold">{unit.price}</span>
               </div>

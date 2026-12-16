@@ -21,8 +21,8 @@ export default function Hero() {
     >
       <motion.div style={{ y }} className="absolute inset-0 -z-10">
         <Image
-          src="/img/hero.jpg"
-          alt="Luxury high-rise residential towers at golden hour — Sobha One World Hoskote, East Bangalore"
+          src="/img/oneworld/sobha-one-world-hoskote-banner.webp"
+          alt="Sobha One World Hoskote towers on Old Madras Road at night (artist's impression)"
           fill
           priority
           sizes="100vw"
@@ -39,7 +39,7 @@ export default function Hero() {
             transition={{ duration: 0.8 }}
             className="eyebrow mb-5 text-gold-light"
           >
-            Pre-Launch · Sarakariguttahalli, Hoskote
+            RERA Registered · Old Madras Road, Hoskote
           </motion.span>
 
           <motion.h1
@@ -49,7 +49,7 @@ export default function Hero() {
             className="mb-6 text-[clamp(2.6rem,6.4vw,5.4rem)] text-white"
           >
             Sobha One World Hoskote —{" "}
-            <em className="text-gilt italic">A Masterpiece of Modern Luxury</em>
+            <em className="text-gilt italic">1, 2, 3 &amp; 4 BHK Homes by Sobha Limited</em>
           </motion.h1>
 
           <motion.p
@@ -58,9 +58,9 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.22 }}
             className="max-w-xl text-[1.05rem] text-white/88"
           >
-            A ~300-acre master-planned township by Sobha Limited, bringing 1, 2, 3 and 4 BHK
-            luxury apartments, 70% open green space and over 50 curated amenities to East
-            Bangalore&apos;s fastest-growing corridor.
+            3,484 RERA-registered apartments in 14 wings on 48 acres off Old Madras Road, with
+            80% open space, a 1,20,000 sq ft clubhouse and a 90 m cricket ground. Launched June
+            2026; possession from 2032.
           </motion.p>
 
           <motion.div
@@ -93,7 +93,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
         >
-          <EnquiryForm />
+          <EnquiryForm formName="Hero" />
         </motion.div>
       </div>
 

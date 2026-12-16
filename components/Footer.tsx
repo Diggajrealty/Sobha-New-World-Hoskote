@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, MessageCircle, MapPin } from "lucide-react";
 import { SITE, NAV } from "@/lib/content";
+import { LEGAL_PAGES } from "@/lib/pages";
 
 export default function Footer() {
   return (
@@ -12,8 +13,8 @@ export default function Footer() {
               Sobha One World
             </div>
             <p className="max-w-sm">
-              An epitome of luxury living across ~300 acres in Sarakariguttahalli, Hoskote,
-              East Bangalore. 1–4 BHK residences by Sobha Limited.
+              3,484 RERA-registered 1–4 BHK homes by Sobha Limited on 48 acres off Old Madras
+              Road, near the Hoskote Toll Gate, East Bangalore.
             </p>
           </div>
 
@@ -88,14 +89,21 @@ export default function Footer() {
           Disclaimer: This is an independent informational website operated by an authorised
           channel partner and is not the official website of Sobha Limited. All images are
           indicative and used for representational purposes only. Prices, plans and
-          specifications are subject to change at the developer&apos;s discretion. RERA
-          application for Phase 1 is in process; buyers must verify the RERA registration
-          number and sanctioned plans before purchase.
+          specifications are subject to change at the developer&apos;s discretion. Sobha One
+          World is registered with K-RERA under PRM/KA/RERA/1250/304/PR/080526/008634 to
+          008639 (rera.karnataka.gov.in); buyers should verify the registration and sanctioned
+          plans before purchase.
         </p>
 
         <div className="flex flex-wrap justify-between gap-4 border-t border-gold/25 py-6 text-[11.5px] text-[#9C9384]">
           <span>© {new Date().getFullYear()} Sobha One World Hoskote. All rights reserved.</span>
-          <span>Made for discerning homebuyers in East Bangalore.</span>
+          <span className="flex gap-5">
+            {LEGAL_PAGES.map((l) => (
+              <Link key={l.href} href={l.href} className="transition-colors hover:text-gold">
+                {l.label}
+              </Link>
+            ))}
+          </span>
         </div>
       </div>
     </footer>

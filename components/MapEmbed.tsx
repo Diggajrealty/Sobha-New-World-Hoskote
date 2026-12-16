@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { MapPin } from "lucide-react";
+import { SITE } from "@/lib/content";
 
 const SRC =
-  "https://www.google.com/maps?q=13.0712,77.7988&hl=en&z=14&output=embed";
+  `https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&hl=en&z=14&output=embed`;
 
 /* Click-to-load map: keeps Google's iframe (and its cookies/JS) off the initial page load. */
 export default function MapEmbed() {
@@ -15,7 +16,7 @@ export default function MapEmbed() {
       {loaded ? (
         <iframe
           src={SRC}
-          title="Sobha One World Hoskote location map — Sarakariguttahalli, Hoskote, Bangalore 562114"
+          title="Sobha One World Hoskote location map — Old Madras Road, Hoskote, Bengaluru 562114"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="absolute inset-0 h-full w-full grayscale-[0.35]"
@@ -30,7 +31,7 @@ export default function MapEmbed() {
           </span>
           <span className="label-caps text-ink">View on Google Maps</span>
           <span className="max-w-xs text-center text-xs text-ink-soft">
-            Sarakariguttahalli, Hoskote, Bangalore 562114 · 13.0712° N, 77.7988° E
+            Amanidoddakere, Old Madras Road, near Hoskote Toll Gate, Bengaluru 562114
           </span>
         </button>
       )}

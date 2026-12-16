@@ -1,13 +1,13 @@
 "use client";
 
 const ITEMS = [
-  "300-Acre Masterplan",
-  "G+53 Sky Towers",
-  "70% Open Green",
-  "50+ Amenities",
-  "Grand Clubhouse",
-  "Vaastu-Compliant Homes",
-  "5 Min to NH-75",
+  "48 Acres · 3,484 Homes",
+  "14 Wings · G+46",
+  "80% Open Space",
+  "1,20,000 Sq Ft One Club",
+  "90 M Cricket Ground",
+  "K-RERA Registered",
+  "On Old Madras Road",
   "Sobha Backward Integration",
 ];
 

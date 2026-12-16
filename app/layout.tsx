@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
-import { SITE, RESIDENCES } from "@/lib/content";
+import { SITE, FACTS, UNIT_TYPES } from "@/lib/content";
+
+const OG_IMAGE = "/img/oneworld/sobha-one-world-hoskote-og.jpg";
 import PopupForm from "@/components/PopupForm";
+import Attribution from "@/components/Attribution";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -21,16 +24,18 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: "Sobha One World Hoskote | 1-4 BHK Pre-Launch Luxury Apartments, East Bangalore",
+  title: "Sobha One World Hoskote | Price, Floor Plans, Master Plan & RERA",
   description:
-    "Sobha One World Hoskote: 300-acre pre-launch township by Sobha Limited. Luxury 1-4 BHK apartments from ₹1.09 Cr*. Price list, floor plans & location.",
+    "Sobha One World Hoskote: 3,484 RERA-registered 1–4 BHK homes on 48 acres off Old Madras Road by Sobha Limited. From ₹1.09 Cr*. Price list, floor plans, master plan.",
   keywords: [
     "Sobha One World Hoskote",
     "Sobha One World",
-    "luxury apartments Hoskote",
-    "pre-launch apartments East Bangalore",
-    "3 BHK Hoskote",
-    "Sobha Limited Bangalore",
+    "Sobha Hoskote",
+    "SOBHA OneWorld Greater Whitefield",
+    "One Residences at Sobha One World",
+    "Sobha One World price",
+    "Sobha World City Hoskote",
+    "apartments in Hoskote",
   ],
   alternates: { canonical: "/" },
   manifest: "/site.webmanifest",
@@ -43,20 +48,29 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE.url,
     siteName: "Sobha One World Hoskote",
-    title: "Sobha One World Hoskote | 1-4 BHK Pre-Launch Luxury Apartments",
+    title: "Sobha One World Hoskote | 1–4 BHK Homes from ₹1.09 Cr*",
     description:
-      "A 300-acre master-planned township by Sobha Limited in Hoskote, East Bangalore. 1-4 BHK luxury residences from ₹1.09 Cr*.",
-    images: [{ url: "/img/hero.jpg", width: 1200, height: 630, alt: "Sobha One World Hoskote" }],
+      "3,484 RERA-registered homes in 14 wings on 48 acres, 80% open space, a 1,20,000 sq ft clubhouse. Price list, floor plans and master plan.",
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Sobha One World Hoskote towers at night (artist's impression)" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sobha One World Hoskote | 1-4 BHK Pre-Launch Luxury Apartments",
-    description: "300-acre pre-launch township in East Bangalore. 1-4 BHK luxury residences from ₹1.09 Cr*.",
-    images: ["/img/hero.jpg"],
+    title: "Sobha One World Hoskote | 1–4 BHK Homes from ₹1.09 Cr*",
+    description: "3,484 RERA-registered homes on 48 acres off Old Madras Road, Hoskote. Price list, floor plans, master plan.",
+    images: [OG_IMAGE],
   },
 };
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
+const ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: SITE.address.street,
+  addressLocality: SITE.address.locality,
+  addressRegion: SITE.address.region,
+  postalCode: SITE.address.postal,
+  addressCountry: "IN",
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -64,65 +78,53 @@ const jsonLd = {
     {
       "@type": "ApartmentComplex",
       "@id": `${SITE.url}/#property`,
-      name: "Sobha One World",
-      description:
-        "300-acre pre-launch master-planned township in Hoskote, East Bangalore offering 1-4 BHK luxury apartments by Sobha Limited.",
+      name: "Sobha One World Hoskote",
+      alternateName: ["SOBHA OneWorld", "One Residences at SOBHA OneWorld", "Sobha Hoskote", "Sobha World City Hoskote"],
+      description: `RERA-registered residential project by Sobha Limited on Old Madras Road, Hoskote: ${FACTS.homes} 1–4 BHK apartments in ${FACTS.wings} wings on ${FACTS.landExact}, ${FACTS.openSpace} open space.`,
       url: `${SITE.url}/`,
-      image: `${SITE.url}/img/hero.jpg`,
+      image: [`${SITE.url}${OG_IMAGE}`, `${SITE.url}/img/oneworld/sobha-one-world-hoskote-master-plan.webp`],
       telephone: SITE.phone,
-      priceRange: "₹1.09 Cr* onwards",
+      priceRange: "₹1.09 Cr – ₹3.6 Cr*",
+      numberOfAccommodationUnits: 3484,
       numberOfRooms: "1-4",
-      petsAllowed: false,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: SITE.address.street,
-        addressLocality: SITE.address.locality,
-        addressRegion: SITE.address.region,
-        postalCode: SITE.address.postal,
-        addressCountry: "IN",
-      },
-      geo: { "@type": "GeoCoordinates", latitude: "13.0712", longitude: "77.7988" },
+      tourBookingPage: `${SITE.url}/#enquire`,
+      address: ADDRESS,
       dateModified: BUILD_DATE,
-      makesOffer: RESIDENCES.map((r) => {
-        // "₹1.09 Cr*" -> 10900000. Configurations quoted "On Request" carry no price.
-        const crore = r.price.startsWith("₹") ? Number(r.price.replace(/[^0-9.]/g, "")) : null;
-        const inr = crore ? Math.round(crore * 1e7) : null;
+      containedInPlace: { "@type": "Place", name: "Hoskote, East Bengaluru" },
+      makesOffer: UNIT_TYPES.map((u) => {
+        const inr = Math.round(Number(u.price.replace(/[^0-9.]/g, "")) * 1e7);
         return {
           "@type": "Offer",
-          name: `${r.name} — Sobha One World Hoskote`,
+          name: `${u.name} — Sobha One World Hoskote`,
           url: `${SITE.url}/sobha-one-world-hoskote-price`,
-          availability: "https://schema.org/PreOrder",
+          availability: "https://schema.org/InStock",
           priceCurrency: "INR",
-          ...(inr
-            ? {
-                price: inr,
-                priceSpecification: {
-                  "@type": "PriceSpecification",
-                  minPrice: inr,
-                  priceCurrency: "INR",
-                  valueAddedTaxIncluded: false,
-                },
-              }
-            : { description: "Price on request" }),
+          price: inr,
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: inr,
+            priceCurrency: "INR",
+            valueAddedTaxIncluded: false,
+          },
           itemOffered: {
             "@type": "Apartment",
-            name: r.name,
-            numberOfRooms: r.id.charAt(0),
-            floorSize: {
-              "@type": "QuantitativeValue",
-              value: Number(r.area.replace(/[^0-9]/g, "")),
-              unitCode: "FTK",
-            },
+            name: `${u.name} (${u.plan})`,
+            numberOfRooms: u.bhk,
+            floorSize: { "@type": "QuantitativeValue", value: u.sba, unitCode: "FTK" },
           },
         };
       }),
       amenityFeature: [
-        "Swimming Pool",
-        "Gymnasium",
-        "Clubhouse",
-        "Landscaped Gardens",
-        "Children Play Area",
-        "24/7 Security",
+        "One Club (1,20,000 sq ft clubhouse)",
+        "90 m cricket ground and football field",
+        "350 m running track",
+        "750 m jogging and cycling track",
+        "Leisure pool and kids' pool",
+        "Tennis and pickleball courts",
+        "Amphitheatre",
+        "Pet park",
+        "Skating rink",
+        "One Emporium retail",
       ].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
     },
     {
@@ -132,18 +134,10 @@ const jsonLd = {
       name: "Sobha One World Hoskote — Authorised Channel Partner",
       url: `${SITE.url}/`,
       telephone: SITE.phone,
-      image: `${SITE.url}/img/hero.jpg`,
+      image: `${SITE.url}${OG_IMAGE}`,
       priceRange: "₹₹₹",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: SITE.address.street,
-        addressLocality: SITE.address.locality,
-        addressRegion: SITE.address.region,
-        postalCode: SITE.address.postal,
-        addressCountry: "IN",
-      },
-      geo: { "@type": "GeoCoordinates", latitude: "13.0712", longitude: "77.7988" },
-      areaServed: ["Hoskote", "East Bangalore", "Whitefield", "Bangalore"].map((name) => ({
+      address: ADDRESS,
+      areaServed: ["Hoskote", "East Bangalore", "Whitefield", "Old Madras Road", "Bangalore"].map((name) => ({
         "@type": "Place",
         name,
       })),
@@ -153,6 +147,13 @@ const jsonLd = {
         contactType: "Sales",
         availableLanguage: ["English", "Hindi", "Kannada"],
       },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: `${SITE.url}/`,
+      name: "Sobha One World Hoskote",
+      inLanguage: "en-IN",
     },
   ],
 };
@@ -167,6 +168,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {children}
         <PopupForm />
+        <Attribution />
       </body>
     </html>
   );
