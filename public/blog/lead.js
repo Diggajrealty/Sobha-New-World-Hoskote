@@ -1,11 +1,14 @@
 /* Lead capture for the static blog posts. Mirrors lib/lead.ts in the Next.js app:
-   same first-touch attribution (localStorage "sow_attr"), same Netlify form
-   ("enquiry", declared in /__forms.html), same unlock flag ("sow_unlocked").
+   same first-touch attribution (localStorage "sow_attr"), same CRM intake and Netlify
+   form ("enquiry", declared in /__forms.html), same unlock flag ("sow_unlocked").
    Adds an inline form before the footer, an 8.5 s popup once per session, and
    turns every "/#enquire" link into the popup. */
 (function () {
   var TRACK = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
     "gclid", "gbraid", "wbraid", "gad_source", "gclsrc", "msclkid", "fbclid", "tblci"];
+  // Same CRM intake as lib/lead.ts in the Next.js app.
+  var CRM_URL = "https://api-production-f375.up.railway.app/intake/acfec0ab-3f54-4f86-adb1-9d652ad9ecee";
+  var CRM_KEY = "3b3e75f5-6a84-4201-abd5-207b1216c28a";
   var KEY = "sow_attr", UNLOCK = "sow_unlocked", SEEN = "sow-popup-seen", DAYS90 = 7776e6;
   var qs = new URLSearchParams(location.search);
 
@@ -130,12 +133,25 @@
     };
     TRACK.forEach(function (k) { p[k] = attr[k] || ""; });
     var btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Sending…"; msg.textContent = "";
-    fetch("/__forms.html", {
+    // CRM intake (project "Sobha One World") and Netlify Forms; success if either accepts.
+    var crmBody = {};
+    Object.keys(p).forEach(function (k) { if (k !== "form-name") crmBody[k] = p[k]; });
+    crmBody.crm_project = "Sobha One World"; crmBody.crm_builder = "Sobha"; crmBody.message = "";
+    crmBody.source_host = location.hostname; crmBody.site_url = location.origin; crmBody.site_name = "Sobha One World Hoskote";
+    crmBody.page_path = location.pathname; crmBody.page_slug = location.pathname.split("/").filter(Boolean).pop() || "home";
+    crmBody.route_key = location.hostname + location.pathname;
+    function ok(r) { if (!r.ok) throw new Error(r.status); return true; }
+    var crm = fetch(CRM_URL, {
+      method: "POST", headers: { "content-type": "application/json", "x-luna-key": CRM_KEY },
+      body: JSON.stringify(crmBody), keepalive: true
+    }).then(ok).catch(function () { return false; });
+    var nf = fetch("/__forms.html", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(p).toString()
-    }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
+      body: new URLSearchParams(p).toString(), keepalive: true
+    }).then(ok).catch(function () { return false; });
+    Promise.all([crm, nf]).then(function (res) {
+      if (!res[0] && !res[1]) throw new Error("both failed");
       try { localStorage.setItem(UNLOCK, "1"); } catch (err) {}
       form.innerHTML = '<p class="ok" style="font:15px Inter,sans-serif;margin:8px 0;text-align:center">Thank you. Our team will call you within 24 hours with the cost sheet and floor plans.</p>';
       if (modal.contains(form)) setTimeout(closeModal, 2600);

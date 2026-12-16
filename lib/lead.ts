@@ -1,6 +1,19 @@
-/* Lead capture: first-touch attribution + Netlify Forms submission.
-   Netlify detects the "enquiry" form from public/__forms.html at deploy time;
-   every field sent here must also be declared there or Netlify drops it. */
+/* Lead capture: first-touch attribution, then every enquiry goes to two places:
+   1. the CRM intake (same feed as srivanam.info / myhomebangalore.info), routed to the
+      CRM project "Sobha One World" by crm_project;
+   2. Netlify Forms, as a backup and for email alerts. Netlify detects the "enquiry"
+      form from public/__forms.html at deploy time; every field sent there must also be
+      declared in that file or Netlify drops it.
+   The visitor sees success if either one accepts the lead.
+   The intake key is public by design (browser-side form); the CRM's
+   INTAKE_ALLOWED_ORIGINS is what limits which sites can post with it. */
+
+export const CRM = {
+  url: "https://api-production-f375.up.railway.app/intake/acfec0ab-3f54-4f86-adb1-9d652ad9ecee",
+  key: "3b3e75f5-6a84-4201-abd5-207b1216c28a",
+  project: "Sobha One World",
+  builder: "Sobha",
+};
 
 export const TRACK = [
   "utm_source",
@@ -70,14 +83,51 @@ export function leadPayload(fields: Record<string, string>, formName: string) {
   return p;
 }
 
+function crmBody(p: Record<string, string>) {
+  const path = location.pathname;
+  const { "form-name": _formName, ...rest } = p;
+  void _formName;
+  return {
+    ...rest,
+    message: "",
+    crm_project: CRM.project,
+    crm_builder: CRM.builder,
+    source_host: location.hostname,
+    site_url: location.origin,
+    site_name: "Sobha One World Hoskote",
+    page_path: path,
+    page_slug: path.split("/").filter(Boolean).pop() || "home",
+    route_key: location.hostname + path,
+  };
+}
+
+async function toCrm(p: Record<string, string>) {
+  const r = await fetch(CRM.url, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-luna-key": CRM.key },
+    body: JSON.stringify(crmBody(p)),
+    keepalive: true,
+  });
+  if (!r.ok) throw new Error(`crm ${r.status}`);
+}
+
 /* POST to the static form file, as the Netlify Next.js runtime requires. */
-export async function submitLead(payload: Record<string, string>) {
+async function toNetlify(p: Record<string, string>) {
   const r = await fetch("/__forms.html", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(payload).toString(),
+    body: new URLSearchParams(p).toString(),
+    keepalive: true,
   });
-  if (!r.ok) throw new Error(`form submit failed: ${r.status}`);
+  if (!r.ok) throw new Error(`netlify ${r.status}`);
+}
+
+/* Sends to both; resolves when either accepts the lead, throws only if both fail. */
+export async function submitLead(payload: Record<string, string>) {
+  const res = await Promise.allSettled([toCrm(payload), toNetlify(payload)]);
+  if (res.every((r) => r.status === "rejected")) {
+    throw new Error(res.map((r) => (r as PromiseRejectedResult).reason).join("; "));
+  }
 }
 
 /* ---- Site-wide lead modal and gated content ---------------------------------
