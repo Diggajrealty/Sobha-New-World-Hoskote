@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, Check } from "lucide-react";
 import { RESIDENCES } from "@/lib/content";
+import { openLead } from "@/lib/lead";
 import { Reveal } from "./ui";
 
 export default function Residences() {
@@ -78,12 +79,19 @@ export default function Residences() {
                 </li>
               ))}
             </ul>
-            <a
-              href="#enquire"
+            <button
+              type="button"
+              onClick={() =>
+                openLead({
+                  formName: `Floor plan: ${unit.name}`,
+                  title: `Get the ${unit.name} floor plan & price`,
+                  note: "Unlocks every Sobha One World Hoskote floor plan on this site.",
+                })
+              }
               className="label-caps inline-flex items-center gap-2.5 border border-gold px-8 py-4 text-ink transition-all duration-500 hover:bg-gold hover:text-white"
             >
               Request Floor Plan <ArrowRight size={14} />
-            </a>
+            </button>
           </div>
         </motion.div>
       </AnimatePresence>

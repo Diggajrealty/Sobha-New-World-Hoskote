@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import GatedPlan from "@/components/GatedPlan";
 import PageShell from "@/components/PageShell";
 import CtaBanner from "@/components/CtaBanner";
 import { SITE, UNIT_MIX, UNIT_TYPES } from "@/lib/content";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Sobha One World Hoskote Floor Plans | 734–2,415 sq ft",
     description: "All seven unit plans with super built-up area, carpet area and room sizes.",
     url: `${SITE.url}/sobha-one-world-hoskote-floor-plans`,
-    images: ["/img/oneworld/sobha-one-world-hoskote-floor-plan-3-bhk-grande-1820-sqft.webp"],
+    images: ["/img/oneworld/sobha-one-world-hoskote-og.jpg"],
   },
 };
 
@@ -133,14 +133,12 @@ export default function FloorPlansPage() {
             area {u.carpet.toLocaleString("en-IN")} sq ft. Indicative starting price {u.price}.
           </p>
           <div className="mt-8 grid items-start gap-8 md:grid-cols-[1.1fr_0.9fr]">
-            <figure className="relative aspect-[1100/1519] w-full overflow-hidden border border-stone bg-black">
-              <Image
+            <figure className="w-full overflow-hidden border border-stone bg-black">
+              <GatedPlan
                 src={u.image}
+                name={`${u.name} · ${u.sba.toLocaleString("en-IN")} sq ft`}
                 alt={`Sobha One World Hoskote ${u.name} floor plan, ${u.sba} sq ft (${u.plan})`}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-contain"
-                loading={i < 2 ? "eager" : "lazy"}
+                className="aspect-[1100/1519]"
               />
             </figure>
             <dl className="border-t border-stone">

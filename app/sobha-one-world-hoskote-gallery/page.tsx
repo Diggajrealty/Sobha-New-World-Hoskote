@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import GatedPlan from "@/components/GatedPlan";
 import PageShell from "@/components/PageShell";
 import CtaBanner from "@/components/CtaBanner";
 import { GALLERY, SITE, UNIT_TYPES } from "@/lib/content";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
-type Img = { src: string; alt: string; tall?: boolean };
+type Img = { src: string; alt: string; tall?: boolean; gated?: boolean; name?: string };
 
 const pick = (words: string[]) =>
   GALLERY.filter((g) => words.some((w) => g.src.includes(w)));
@@ -53,6 +54,8 @@ const GROUPS: { title: string; blurb: string; images: Img[] }[] = [
         src: u.image,
         alt: `Sobha One World Hoskote ${u.name} floor plan, ${u.sba.toLocaleString("en-IN")} sq ft super built-up area`,
         tall: true,
+        gated: true,
+        name: `${u.name} · ${u.sba.toLocaleString("en-IN")} sq ft`,
       })),
     ],
   },
@@ -64,7 +67,7 @@ const jsonLd = {
   name: "Sobha One World Hoskote Photos & Images",
   url: `${SITE.url}${HREF}`,
   image: GROUPS.flatMap((g) =>
-    g.images.map((i) => ({
+    g.images.filter((i) => !i.gated).map((i) => ({
       "@type": "ImageObject",
       contentUrl: `${SITE.url}${i.src}`,
       caption: i.alt,
@@ -104,7 +107,19 @@ export default function GalleryPage() {
           <h2>{g.title}</h2>
           <p className="mt-4 text-ink-soft">{g.blurb}</p>
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
-            {g.images.map((img) => (
+            {g.images.map((img) =>
+              img.gated ? (
+                <figure key={img.src}>
+                  <GatedPlan
+                    src={img.src}
+                    alt={img.alt}
+                    name={img.name ?? img.alt}
+                    sizes="(max-width: 768px) 50vw, 300px"
+                    className="aspect-3/4 bg-[#111]"
+                  />
+                  <figcaption className="mt-2 text-[12px] leading-snug text-ink-soft">{img.alt}.</figcaption>
+                </figure>
+              ) : (
               <a key={img.src} href={img.src} target="_blank" rel="noopener" className="group block">
                 <figure>
                   <div
@@ -121,7 +136,8 @@ export default function GalleryPage() {
                   <figcaption className="mt-2 text-[12px] leading-snug text-ink-soft">{img.alt.replace(/ \(artist's impression\)$/, "")}. Artist&apos;s impression.</figcaption>
                 </figure>
               </a>
-            ))}
+              )
+            )}
           </div>
           {gi === 1 && (
             <CtaBanner action="visit" heading="See Sobha One World Hoskote in person" sub="Book a guided site visit on Old Madras Road, Hoskote." />

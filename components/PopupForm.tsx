@@ -4,37 +4,54 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X } from "lucide-react";
 import EnquiryForm from "./EnquiryForm";
+import { isUnlocked, onLeadDone, onOpenLead, type LeadRequest } from "@/lib/lead";
 
 const DELAY_MS = 8500;
 const STORAGE_KEY = "sow-popup-seen";
+const TIMED: LeadRequest = { formName: "Popup", title: "Get the Sobha One World Hoskote price list" };
 
-/* Timed enquiry modal. Shows once per browser session after DELAY_MS —
-   re-prompting a visitor who already dismissed it costs more in bounce than
-   it wins in leads. */
+/* The site's one enquiry modal. It opens on its own once per session after
+   DELAY_MS (skipped for visitors who already enquired), and on demand whenever
+   any button calls openLead() — brochure, site visit, price, floor-plan unlock. */
 export default function PopupForm() {
-  const [open, setOpen] = useState(false);
+  const [req, setReq] = useState<LeadRequest | null>(null);
+  // Re-mount the form for each opening so a finished form starts fresh next time.
+  const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
+    const off = onOpenLead((r) => {
+      setReq(r);
+      setNonce((n) => n + 1);
+    });
+
     let seen = false;
     try {
       seen = sessionStorage.getItem(STORAGE_KEY) === "1";
     } catch {
       // private mode / storage blocked — fall through and show once
     }
-    if (seen) return;
+    if (seen || isUnlocked()) return off;
 
-    const t = setTimeout(() => setOpen(true), DELAY_MS);
-    return () => clearTimeout(t);
+    const t = setTimeout(() => setReq((cur) => cur ?? TIMED), DELAY_MS);
+    return () => {
+      off();
+      clearTimeout(t);
+    };
   }, []);
 
+  // A submission closes the modal a moment after the thank-you shows.
+  useEffect(() => onLeadDone(() => setTimeout(() => setReq(null), 2600)), []);
+
   function dismiss() {
-    setOpen(false);
+    setReq(null);
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
       /* ignore */
     }
   }
+
+  const open = req !== null;
 
   // Esc to close + lock background scroll while open
   useEffect(() => {
@@ -50,7 +67,7 @@ export default function PopupForm() {
 
   return (
     <AnimatePresence>
-      {open && (
+      {req && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -79,9 +96,12 @@ export default function PopupForm() {
 
             <div className="border-t-2 border-gold bg-canvas">
               <p id="popup-heading" className="px-6 pt-8 text-center font-serif text-lg text-ink sm:px-9">
-                Get the Sobha One World Hoskote price list
+                {req.title ?? TIMED.title}
               </p>
-              <EnquiryForm compact formName="Popup" />
+              {req.note && (
+                <p className="px-6 pt-2 text-center text-[12.5px] text-ink-soft sm:px-9">{req.note}</p>
+              )}
+              <EnquiryForm key={nonce} compact formName={req.formName} />
             </div>
           </motion.div>
         </motion.div>

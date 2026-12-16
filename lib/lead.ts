@@ -79,3 +79,48 @@ export async function submitLead(payload: Record<string, string>) {
   });
   if (!r.ok) throw new Error(`form submit failed: ${r.status}`);
 }
+
+/* ---- Site-wide lead modal and gated content ---------------------------------
+   Any button can open the shared enquiry modal with openLead(); a successful
+   submission unlocks gated content (floor plans) for this browser. */
+
+export type LeadRequest = { formName: string; title?: string; note?: string };
+
+const OPEN_EVENT = "sow:open-lead";
+const DONE_EVENT = "sow:lead-done";
+const UNLOCK_KEY = "sow_unlocked";
+
+export function openLead(req: LeadRequest) {
+  window.dispatchEvent(new CustomEvent<LeadRequest>(OPEN_EVENT, { detail: req }));
+}
+
+export function onOpenLead(fn: (req: LeadRequest) => void) {
+  const h = (e: Event) => fn((e as CustomEvent<LeadRequest>).detail);
+  window.addEventListener(OPEN_EVENT, h);
+  return () => window.removeEventListener(OPEN_EVENT, h);
+}
+
+export function isUnlocked() {
+  try {
+    return localStorage.getItem(UNLOCK_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markLeadDone() {
+  try {
+    localStorage.setItem(UNLOCK_KEY, "1");
+  } catch {}
+  window.dispatchEvent(new Event(DONE_EVENT));
+}
+
+export function onLeadDone(fn: () => void) {
+  window.addEventListener(DONE_EVENT, fn);
+  return () => window.removeEventListener(DONE_EVENT, fn);
+}
+
+/* Low-res preview shown while a floor plan is locked. */
+export function previewOf(src: string) {
+  return src.replace("/img/oneworld/", "/img/oneworld/preview/");
+}

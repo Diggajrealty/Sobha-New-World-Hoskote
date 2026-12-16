@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Check, Loader2 } from "lucide-react";
 import { RESIDENCES } from "@/lib/content";
-import { leadPayload, submitLead } from "@/lib/lead";
+import { leadPayload, markLeadDone, submitLead } from "@/lib/lead";
 
 const PHONE_RE = /^[6-9]\d{9}$/;
 
@@ -42,6 +42,7 @@ export default function EnquiryForm({
         [...data.entries()].map(([k, v]) => [k, String(v)]),
       );
       await submitLead(leadPayload(fields, formName));
+      markLeadDone();
       setState("done");
       form.reset();
     } catch {

@@ -29,6 +29,8 @@ import {
 } from "@/lib/content";
 import { INNER_PAGES } from "@/lib/pages";
 import CtaBanner from "@/components/CtaBanner";
+import LeadSection from "@/components/LeadSection";
+import LeadButton from "@/components/LeadButton";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -166,7 +168,7 @@ export default function Home() {
                   </caption>
                   <thead>
                     <tr className="border-y border-stone">
-                      {["Unit type", "Super built-up area", "Carpet area", "Starting price*"].map((h) => (
+                      {["Unit type", "Super built-up area", "Carpet area", "Starting price*", ""].map((h) => (
                         <th
                           key={h}
                           className="py-4 pr-6 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-ink-soft"
@@ -183,6 +185,16 @@ export default function Home() {
                         <td className="py-5 pr-6 text-sm text-ink-soft">{u.sba.toLocaleString("en-IN")} sq ft</td>
                         <td className="py-5 pr-6 text-sm text-ink-soft">{u.carpet.toLocaleString("en-IN")} sq ft</td>
                         <td className="py-5 pr-6 font-serif text-lg text-gold">{u.price}</td>
+                        <td className="py-5 text-right">
+                          <LeadButton
+                            formName={`Price: ${u.name}`}
+                            title={`Get the exact ${u.name} price`}
+                            note="Floor-wise prices, available units and the payment plan on WhatsApp."
+                            className="label-caps whitespace-nowrap border border-gold px-4 py-2.5 text-ink transition-colors duration-500 hover:bg-gold hover:text-white"
+                          >
+                            Get exact price
+                          </LeadButton>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -205,9 +217,18 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="wrap">
-          <CtaBanner action="brochure" heading="Get the Sobha One World Hoskote cost sheet" sub="Unit-wise prices, available floors and the payment plan for the wings on sale now." />
-        </div>
+        <LeadSection
+          eyebrow="Cost Sheet"
+          heading="Get the Sobha One World Hoskote cost sheet"
+          body="Share your details and the sales desk will send the current price list for the wings on sale, with floor-wise rates and the payment plan."
+          points={[
+            "Unit-wise prices for 1, 2, 3 & 4 BHK",
+            "All seven floor plans with carpet areas",
+            "Payment plan, taxes and total cost",
+            "Site-visit slot at the Old Madras Road site office",
+          ]}
+          formName="Home: cost sheet"
+        />
 
         {/* FLOOR PLANS */}
         <section id="residences" className="section-y">
@@ -703,12 +724,13 @@ export default function Home() {
                 release go first. Register for the current price list, the floor plans of the wings
                 on sale and a site-visit slot.
               </p>
-              <a
-                href="#enquire"
+              <LeadButton
+                formName="Home: final CTA"
+                title="Register for Sobha One World Hoskote"
                 className="label-caps mt-8 inline-flex border border-gold bg-gold px-8 py-4 text-white transition-all duration-500 hover:bg-canvas hover:text-ink"
               >
                 Register Your Interest
-              </a>
+              </LeadButton>
             </Reveal>
           </div>
         </section>

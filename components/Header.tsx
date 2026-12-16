@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { NAV, SITE } from "@/lib/content";
+import { openLead } from "@/lib/lead";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -83,12 +84,13 @@ export default function Header() {
               </a>
             </li>
             <li>
-              <a
-                href="#enquire"
+              <button
+                type="button"
+                onClick={() => openLead({ formName: "Header", title: "Enquire about Sobha One World Hoskote" })}
                 className="label-caps border border-gold bg-gold px-6 py-3.5 text-white transition-all duration-500 hover:bg-ink hover:border-ink"
               >
                 Enquire
-              </a>
+              </button>
             </li>
           </ul>
 
@@ -130,13 +132,16 @@ export default function Header() {
               </li>
             ))}
             <li className="py-4">
-              <a
-                href="#enquire"
-                onClick={() => setOpen(false)}
-                className="label-caps block bg-gold py-4 text-center text-white"
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  openLead({ formName: "Mobile menu", title: "Enquire about Sobha One World Hoskote" });
+                }}
+                className="label-caps block w-full bg-gold py-4 text-center text-white"
               >
                 Enquire Now
-              </a>
+              </button>
             </li>
           </ul>
         </motion.div>
